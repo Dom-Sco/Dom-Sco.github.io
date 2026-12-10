@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Tutorials | Dominic Scocchera</title>
+  <meta name="description" content="A collection of machine learning tutorials for various algorithms" />
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/nav.js"></script>
+</head>
+<body>
+
+  <main class="container">
+    <header class="page-head">
+      <h1>AI <span class="grad-text">Tutorials</span></h1>
+      <p>17 tutorials on regression, classification, reinforcement learning and more, each with the maths and working Python code.</p>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="hub-search" type="search" placeholder="Search tutorials..." aria-label="Search tutorials" autocomplete="off">
+      </label>
+    </header>
+
+    <nav class="chips" aria-label="Topics">
+      <a class="chip" data-topic="regression" href="#regression">Regression</a>
+      <a class="chip" data-topic="classification" href="#classification">Classification</a>
+      <a class="chip" data-topic="other-basic-methods" href="#other-basic-methods">Other Basic Methods</a>
+      <a class="chip" data-topic="neural-networks" href="#neural-networks">Neural Networks</a>
+      <a class="chip" data-topic="reinforcement-learning" href="#reinforcement-learning">Reinforcement Learning</a>
+      <a class="chip" data-topic="further-methods" href="#further-methods">Further Methods</a>
+    </nav>
+
+    <section class="topic" id="regression" data-topic="regression">
+      <h2>Regression</h2>
+      <div class="grid grid-2">
+        <a class="card" href="Regression/regressionanalysis.html" data-topic="regression">
+          <span class="num">01</span>
+          <h3>Regression Analysis</h3>
+          <p>Understand the basics of performing regression on data.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="Regression/linearregression.html" data-topic="regression">
+          <span class="num">02</span>
+          <h3>Linear Regression</h3>
+          <p>Understand the basics of linear regression, its solution and how to code it in python.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="Regression/polynomialregression.html" data-topic="regression">
+          <span class="num">03</span>
+          <h3>Polynomial Regression</h3>
+          <p>Learn how to model nonlinear relationships using polynomial regression.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="Regression/elasticnet.html" data-topic="regression">
+          <span class="num">04</span>
+          <h3>Elastic Net</h3>
+          <p>Learn how Elastic Net regression blends L1 and L2 regularization to handle feature selection and multicollinearity, with step-by-step guidance and practical implementation.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="topic" id="classification" data-topic="classification">
+      <h2>Classification</h2>
+      <div class="grid grid-2">
+        <a class="card" href="Classification/classification.html" data-topic="classification">
+          <span class="num">01</span>
+          <h3>Classification</h3>
+          <p>A short introduction to the problem of classification.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="Classification/logisticregression.html" data-topic="classification">
+          <span class="num">02</span>
+          <h3>Logistic Regression</h3>
+          <p>Explore binary classification using logistic regression and the sigmoid function.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="Classification/softmaxregression.html" data-topic="classification">
+          <span class="num">03</span>
+          <h3>Softmax Regression</h3>
+          <p>Learn how Softmax Regression extends logistic regression to multi-class classification, with a clear explanation of the math, gradients, and hands-on implementation.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="Classification/LDA.html" data-topic="classification">
+          <span class="num">04</span>
+          <h3>Linear Discriminant Analysis</h3>
+          <p>Learn how LDA can be used for both classification and dimensionality reduction and the link between the two approaches.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="Classification/QDA.html" data-topic="classification">
+          <span class="num">05</span>
+          <h3>Quadratic Discriminant Analysis</h3>
+          <p>Learn how QDA can be used for classification.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="Classification/SVM.html" data-topic="classification">
+          <span class="num">06</span>
+          <h3>Support Vector Machines</h3>
+          <p>Learn how support vector machines can be used to solve classification problems.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="Classification/naivebayes.html" data-topic="classification">
+          <span class="num">07</span>
+          <h3>Naive Bayes</h3>
+          <p>Learn how Naive Bayes can be used to solve classification problems.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="Classification/Perceptron.html" data-topic="classification">
+          <span class="num">08</span>
+          <h3>Perceptron</h3>
+          <p>Learn how the most basic element of neural networks can perform binary classification.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="Classification/tree.html" data-topic="classification">
+          <span class="num">09</span>
+          <h3>Trees and Random Forests</h3>
+          <p>Learn how decision trees and their extension to an ensemble method called random forest can be used to solve classification problems.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="topic" id="other-basic-methods" data-topic="other-basic-methods">
+      <h2>Other Basic Machine Learning Methods</h2>
+      <div class="grid grid-2">
+        <a class="card" href="OtherBasicMLMethods/kmeans.html" data-topic="other-basic-methods">
+          <span class="num">01</span>
+          <h3>K-Means Clustering</h3>
+          <p>Learn how K-means works, how to choose k, and apply it to real datasets.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <div class="card soon" data-topic="other-basic-methods">
+          <span class="num">02</span>
+          <h3>K-Nearest Neighbors</h3>
+          <p>Learn how KNN works and apply it to real datasets.</p>
+          <span class="card-foot">Coming soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic" id="neural-networks" data-topic="neural-networks">
+      <h2>Neural Networks</h2>
+      <div class="grid grid-2">
+        <div class="card soon" data-topic="neural-networks">
+          <span class="num">01</span>
+          <h3>Intro to Neural Networks</h3>
+          <p>Build your first neural network from scratch and understand how it learns.</p>
+          <span class="card-foot">Coming soon</span>
+        </div>
+        <div class="card soon" data-topic="neural-networks">
+          <span class="num">02</span>
+          <h3>YOLO: Real-Time Object Detection</h3>
+          <p>Dive into the architecture of YOLO and how it detects objects in real-time.</p>
+          <span class="card-foot">Coming soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic" id="reinforcement-learning" data-topic="reinforcement-learning">
+      <h2>Reinforcement Learning</h2>
+      <div class="grid grid-2">
+        <a class="card" href="ReinforcementLearning/MCTS.html" data-topic="reinforcement-learning">
+          <span class="num">01</span>
+          <h3>Monte Carlo Tree Search</h3>
+          <p>Learn how the monte carlo tree search algorithm works and play against it in connect four!</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+        <a class="card" href="ReinforcementLearning/alphazero.html" data-topic="reinforcement-learning">
+          <span class="num">02</span>
+          <h3>AlphaZero</h3>
+          <p>Learn how this famous algorithm from google deepmind works and how it improves on the Monte carlo tree search algorithm. Also vs it in connect four!</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="topic" id="further-methods" data-topic="further-methods">
+      <h2>Further Methods In Machine Learning</h2>
+      <div class="grid grid-2">
+        <a class="card" href="OtherML/bayes.html" data-topic="further-methods">
+          <span class="num">01</span>
+          <h3>Bayesian Inference with Pyro</h3>
+          <p>Learn how Bayesian Inference can be used to develop more robust models and even fix missing data without lazy data imputation fix arounds.</p>
+          <span class="card-foot">Read tutorial →</span>
+        </a>
+      </div>
+    </section>
+
+    <p id="hub-empty" class="empty" hidden>No tutorials match your search.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Dominic Scocchera. All rights reserved.</p>
+  </footer>
+</body>
+</html>

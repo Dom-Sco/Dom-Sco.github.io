@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutoring | Dominic Scocchera</title>
+  <meta name="description" content="One-off paid help sessions in mathematics, statistics, and machine learning." />
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/nav.js"></script>
+</head>
+<body>
+
+  <main class="container">
+    <header class="page-head">
+      <h1><span class="grad-text">Tutoring</span></h1>
+      <p>Mathematics, Statistics, Physics and Computer Science</p>
+    </header>
+
+    <section class="section narrow" style="padding-top: 8px;">
+      <p class="reveal" style="font-size: 1.1rem;">
+        If you’re stuck on a specific concept or are looking to improve your grades at school, I offer tutoring for all skill levels and abilities, middle school through to university. I focus on understanding rather than rote problem-solving
+        so that you will develop a skill set that enables you to feel confident in solving any problem sets or exams you may encounter.
+      </p>
+    </section>
+
+    <!-- What I Offer -->
+    <section class="section" style="padding-top: 0;">
+      <h2 class="section-title reveal">What I can help with</h2>
+      <p class="section-sub reveal">Pick a subject, bring your questions.</p>
+      <ul class="pill-list reveal">
+        <li>Mathematics</li>
+        <li>Data Science</li>
+        <li>Programming</li>
+        <li>Computer Science</li>
+        <li>Exam preparation</li>
+        <li>Assignment Feedback</li>
+      </ul>
+    </section>
+
+    <!-- Format -->
+    <section class="section" style="padding-top: 0;">
+      <h2 class="section-title reveal">How it works</h2>
+      <div class="grid grid-3" style="margin-top: 28px;">
+        <div class="card reveal" style="--c: var(--c-regression)">
+          <h3>Online sessions</h3>
+          <p>One-off or repeated online sessions (~60 minutes).</p>
+        </div>
+        <div class="card reveal" style="--c: var(--c-classification)">
+          <h3>Understanding first</h3>
+          <p>Focus on explanation, intuition, and structure.</p>
+        </div>
+        <div class="card reveal" style="--c: var(--c-other-basic-methods)">
+          <h3>Practice together</h3>
+          <p>Help working through problem sets and exam questions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section narrow" style="padding-top: 0;">
+      <div class="card price reveal" style="--c: var(--primary)">
+        <strong>$50 AUD</strong>
+        <span>per session</span>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="section" style="padding-top: 0;">
+      <h2 class="section-title reveal">Book a session</h2>
+      <p class="section-sub reveal">
+        Choose a time that suits you using the live calendar below.
+        Once booked, you'll receive a confirmation email and I'll be in touch.
+      </p>
+
+      <div class="card booking reveal" style="--c: var(--primary)">
+        <iframe
+          id="bookingFrame"
+          title="Book a tutoring session"
+          width="100%"
+          height="800">
+        </iframe>
+      </div>
+
+      <p id="referralNotice" class="notice hidden" style="margin-top: 16px;">
+        Referral applied.
+      </p>
+
+      <p style="text-align: center; margin-top: 28px;">
+        If you have any questions you can reach me at my
+        <a href="mailto:dom.scocchera@gmail.com">email</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Dominic Scocchera. All rights reserved.</p>
+  </footer>
+
+<script>
+  // ---- 1. Read referral from URL ----
+  const params = new URLSearchParams(window.location.search);
+  const refFromURL = params.get("ref");
+
+  // ---- 2. Save it if present ----
+  if (refFromURL) {
+    localStorage.setItem("referral_code", refFromURL);
+  }
+
+  // ---- 3. Retrieve saved referral ----
+  const savedRef = localStorage.getItem("referral_code");
+
+  // ---- 4. Build booking URL ----
+  const baseBookingURL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1jiWPb_KcX9dnHyBAX5K7jCDkfJzThf5odQwd7S-g5IqryZlgMcYnNNplRJFsh3hpHSDToOhFx?gv=true";
+
+  let finalURL = baseBookingURL;
+
+  if (savedRef) {
+    finalURL += "&ref=" + encodeURIComponent(savedRef);
+
+    // show message to user
+    document.getElementById("referralNotice").classList.remove("hidden");
+    document.getElementById("referralNotice").innerText =
+      "Referral code " + savedRef + " applied.";
+  }
+
+  // ---- 5. Load iframe ----
+  document.getElementById("bookingFrame").src = finalURL;
+</script>
+</body>
+</html>

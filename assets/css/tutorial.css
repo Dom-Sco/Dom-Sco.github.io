@@ -1,0 +1,591 @@
+/*
+ * Article styles for tutorials and posts (body.article):
+ *   Regression/, Classification/, OtherBasicMLMethods/, OtherML/,
+ *   ReinforcementLearning/, OtherPosts/ and explanation.html
+ *
+ * Colours, fonts and dark mode come from site.css. nav.js sets --c to the
+ * current topic's colour so each topic gets its own accent.
+ */
+
+body.article {
+  --c: var(--primary);
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+/* ---------- Headings ---------- */
+
+body.article h1 {
+  font-size: clamp(2rem, 5.4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.12;
+  text-align: left;
+  margin: 8px 0 10px;
+}
+
+body.article h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-top: 16px;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+body.article h2 {
+  font-size: 1.7rem;
+  margin: 2.2em 0 0.6em;
+}
+
+body.article h3 {
+  font-size: 1.35rem;
+  text-align: left;
+  margin: 1.9em 0 0.5em;
+}
+
+/* Numbered steps such as "1. Describe a model..." */
+body.article h4 {
+  font-size: 1.05rem;
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--c);
+  border-radius: 10px;
+  line-height: 1.45;
+}
+
+body.article .meta {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+body.article a {
+  text-underline-offset: 3px;
+}
+
+body.article ul,
+body.article ol {
+  padding-left: 1.4em;
+  margin: 0 0 1.2em;
+}
+
+body.article li {
+  margin-bottom: 0.35em;
+}
+
+body.article li::marker {
+  color: var(--c);
+}
+
+body.article blockquote {
+  margin: 1.6em 0;
+  padding: 4px 20px;
+  border-left: 4px solid var(--c);
+  background: var(--surface-2);
+  border-radius: 0 10px 10px 0;
+  color: var(--muted);
+}
+
+/* ---------- Equations ---------- */
+
+body.article .math {
+  margin: 22px 0;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--c);
+  border-radius: 10px;
+  font-size: 1.08em;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+body.article .math mjx-container[display="true"] {
+  margin: 0 !important;
+}
+
+/* ---------- Code ---------- */
+
+body.article {
+  --code-bg: #f6f4ff;
+  --code-bar: #ece9fb;
+  --code-fg: #26254a;
+  --tok-kw: #a21caf;
+  --tok-str: #0b7a6e;
+  --tok-num: #b45309;
+  --tok-com: #6b7090;
+  --tok-fn: #2459d6;
+  --tok-bi: #6d28d9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.article {
+    --code-bg: #12112a;
+    --code-bar: #1c1a38;
+    --code-fg: #e6e4fa;
+    --tok-kw: #f0a6ff;
+    --tok-str: #7ee0c8;
+    --tok-num: #ffc27a;
+    --tok-com: #8f92b0;
+    --tok-fn: #8ab4ff;
+    --tok-bi: #c4b0ff;
+  }
+}
+
+:root[data-theme="dark"] body.article {
+  --code-bg: #12112a;
+  --code-bar: #1c1a38;
+  --code-fg: #e6e4fa;
+  --tok-kw: #f0a6ff;
+  --tok-str: #7ee0c8;
+  --tok-num: #ffc27a;
+  --tok-com: #8f92b0;
+  --tok-fn: #8ab4ff;
+  --tok-bi: #c4b0ff;
+}
+
+body.article pre {
+  margin: 26px 0;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+body.article pre code {
+  display: block;
+  padding: 16px 18px;
+  overflow-x: auto;
+  background: transparent;
+  color: var(--code-fg);
+  font: 14px/1.65 var(--mono);
+  tab-size: 4;
+  white-space: pre;
+}
+
+/* Short snippets inside a sentence */
+body.article :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--code-fg);
+  font: 0.86em var(--mono);
+}
+
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 16px;
+  background: var(--code-bar);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font: 600 12px var(--font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.code-copy {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 12px var(--font);
+  cursor: pointer;
+}
+
+.code-copy:hover {
+  border-color: var(--c);
+  color: var(--c);
+}
+
+/* highlight.js tokens (the CDN theme is no longer loaded) */
+.hljs-keyword,
+.hljs-literal,
+.hljs-selector-tag,
+.hljs-doctag {
+  color: var(--tok-kw);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-symbol,
+.hljs-template-variable {
+  color: var(--tok-str);
+}
+
+.hljs-number {
+  color: var(--tok-num);
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--tok-com);
+  font-style: italic;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-function .hljs-title {
+  color: var(--tok-fn);
+}
+
+.hljs-built_in,
+.hljs-type,
+.hljs-class .hljs-title,
+.hljs-meta,
+.hljs-attr,
+.hljs-params {
+  color: var(--tok-bi);
+}
+
+.hljs-params {
+  color: inherit;
+}
+
+/* ---------- Figures ---------- */
+
+body.article .image-block {
+  margin: 34px 0;
+  text-align: center;
+}
+
+body.article .image-block img {
+  max-width: 100%;
+  height: auto;
+  padding: 8px;
+  background: #fff; /* plots are exported on white, keep them readable in dark mode */
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+body.article .image-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+body.article .image-row img {
+  max-width: min(300px, 100%);
+}
+
+body.article .caption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Tables (Regression/elasticnet.html) ---------- */
+
+body.article table {
+  width: 100%;
+  margin: 30px 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 16px;
+}
+
+body.article th,
+body.article td {
+  padding: 13px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+body.article th {
+  background: var(--c);
+  color: #fff;
+}
+
+body.article tr:last-child td {
+  border-bottom: 0;
+}
+
+body.article tr:hover td {
+  background: var(--surface-2);
+}
+
+.regression-highlight {
+  font-weight: 700;
+  color: var(--c);
+}
+
+/* ---------- Callouts (add class="note", "tip" or "warning" to a div) ---------- */
+
+body.article .note,
+body.article .tip,
+body.article .warning,
+body.article .key-idea {
+  --k: var(--c-further-methods);
+  margin: 26px 0;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--k);
+  border-radius: 10px;
+}
+
+body.article .tip { --k: var(--c-reinforcement-learning); }
+body.article .warning { --k: var(--c-neural-networks); }
+body.article .key-idea { --k: var(--primary); }
+
+body.article .note > :last-child,
+body.article .tip > :last-child,
+body.article .warning > :last-child,
+body.article .key-idea > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Interactive graph (Regression/regressionanalysis.html) ---------- */
+
+body.article .inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 20px 0;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+body.article label {
+  font-weight: 600;
+}
+
+body.article input[type="number"] {
+  width: 80px;
+  padding: 7px 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+body.article button:not([class]) {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font: 600 15px var(--font);
+  cursor: pointer;
+}
+
+body.article button:not([class]):hover {
+  filter: brightness(1.08);
+}
+
+#graph {
+  width: 100%;
+  height: 500px;
+  background: #fff; /* Plotly draws on white */
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ---------- Downloads (ReinforcementLearning/MCTS.html) ---------- */
+
+body.article .download-section {
+  margin: 40px 0;
+  padding: 26px 24px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+body.article .download-section h3 {
+  text-align: center;
+  margin-top: 0;
+}
+
+body.article .download-btn {
+  display: inline-block;
+  margin: 6px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.article .download-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* Colab and other buttons wrapped in plain links */
+body.article a > button {
+  cursor: pointer;
+  margin: 6px 0 22px;
+}
+
+/* ---------- "On this page" contents (built by tutorial.js) ---------- */
+
+.toc {
+  margin: 0 0 32px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.toc summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.toc ol {
+  margin: 10px 0 0;
+  padding-left: 1.2em;
+}
+
+.toc li {
+  margin: 4px 0;
+}
+
+.toc li.sub {
+  margin-left: 1em;
+  list-style: circle;
+}
+
+/* ---------- Reading progress bar ---------- */
+
+.read-progress {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  z-index: 999;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: var(--grad);
+  pointer-events: none;
+}
+
+/* ---------- Previous / Next ---------- */
+
+body.article .page-footer {
+  margin-top: 72px;
+  padding: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.pager {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 26px;
+  text-align: left;
+}
+
+.pager a {
+  flex: 1 1 0;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pager a:hover {
+  transform: translateY(-2px);
+  border-color: var(--c, var(--primary));
+  box-shadow: var(--shadow-lg);
+}
+
+.pager small {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pager span {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--c, var(--primary-ink));
+}
+
+.pager-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.page-footer-links {
+  margin-bottom: 10px;
+}
+
+.page-footer-links a {
+  margin: 0 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.page-footer-links a:hover {
+  color: var(--primary-ink);
+}
+
+@media (max-width: 560px) {
+  body.article {
+    font-size: 17px;
+    padding: 16px 16px 32px;
+  }
+  .pager {
+    flex-direction: column;
+  }
+  .pager a {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+  .pager-next {
+    margin-left: 0;
+  }
+  #graph {
+    height: 360px;
+  }
+}
+
+@media print {
+  .read-progress {
+    display: none;
+  }
+  body.article {
+    background: #fff;
+    color: #000;
+  }
+}

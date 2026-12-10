@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chapter 2.0: Classification</title>
+  <meta name="description" content="A beginner-friendly guide to classification in machine learning." />
+
+  <!-- Load MathJax for LaTeX rendering -->
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Chapter 2.0: Classification",
+  "description": "A beginner-friendly guide to classification in machine learning, covering concepts such as categorical data, one-hot encoding, and model training.",
+  "author": {
+    "@type": "Person",
+    "name": "Dominic Scocchera"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Dominic Scocchera",
+    "url": "https://dom-sco.github.io/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dom-sco.github.io/Classification/classification.html"
+  },
+  "datePublished": "2025-08-27",
+  "dateModified": "2025-08-27",
+  "keywords": "classification, machine learning, categorical data, one-hot encoding, supervised learning, loss function",
+  "articleSection": "Machine Learning > Classification",
+  "inLanguage": "en"
+}
+</script>
+  <script defer src="../assets/js/tutorial.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/nav.css">
+  <link rel="stylesheet" href="../assets/css/tutorial.css">
+  <script defer src="../assets/js/nav.js"></script>
+</head>
+<body class="article">
+
+  <h1>Chapter 2.0: Classification</h1>
+
+  <p>Classification is similar to regression analysis, however in this setting we are now dealing with categorical data (e.g. an animals dataset my have categories for cat, dog, etc). 
+    In a classification problem we will be given \(K\) classes and some data \(X\) which we use to train a model for class predictions. The process of building models and training them is the same
+    as for what we did in regression analysis. 
+  </p>
+
+  <h4>1. Describe a model with unknown parameters (\(\theta\)) that will accurately model the data</h4>
+  <h4>2. Define an appropriate loss function for the classification problem</h4>
+  <h4>3. Given the training data minimise the loss function with respect to the parameters of your model</h4> 
+
+  <p>One last important thing to mention is that since our data is categorical we one hot encode it so that our models can use the data. As an example if we have the classes cat, dog and pig we can
+    one hot encode cat as \((1,0,0)^T\), dog as \((0,1,0)^T\) and pig as \((0,0,1)^T\). So one hot encoding is mapping class i to \(e_{i}\), the vector of all zeros except a one in the ith position.
+  </p>
+
+  
+
+<!-- Bottom Navigation Bar -->
+<footer class="page-footer">
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Regression/elasticnet.html"><small>← Previous</small><span>Elastic Net</span></a>
+    <a class="pager-next" href="logisticregression.html"><small>Next →</small><span>Logistic Regression</span></a>
+  </nav>
+  <div class="page-footer-links">
+    <a href="../index.html">Home</a> |
+    <a href="../tutorialhub.html">Tutorial Hub</a>
+  </div>
+  <div>© 2026 Dominic Scocchera. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
